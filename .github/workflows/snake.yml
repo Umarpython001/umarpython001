@@ -1,41 +1,29 @@
-name: Generate Animation
+# Draws Umar's own contribution snake (in the answer-sheet colours) into the `output` branch.
+name: snake
 
 on:
-  # Run automatically every 12 hours
   schedule:
-    - cron: "0 */12 * * *" 
-  
-  # Allows you to manually run the job from the Actions tab
+    - cron: "0 0 * * *"
   workflow_dispatch:
-    
-  # Run on every push on the main branch
   push:
-    branches:
-      - main
+    branches: [main]
+
+permissions:
+  contents: write
 
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    
+    timeout-minutes: 5
     steps:
-      # 1. Checks out your repository under $GITHUB_WORKSPACE
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      # 2. Generates the snake animation files
-      - name: Generate the snake files
-        uses: Platane/snk@v3
-        id: snake-gif
+      - uses: Platane/snk@v3
         with:
-          github_user_name: ${{ umarpython001 }}
+          github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
-            
-      # 3. Push the generated files to a branch
-      - name: Push gif to output branch
-        uses: crazy-max/ghaction-github-pages@v4
+            dist/github-snake.svg?color_snake=#d0344f&color_dots=#f4e4e7,#f3b7c2,#e77a8e,#d0344f,#8a2236
+            dist/github-snake-dark.svg?palette=github-dark&color_snake=#ff6b83&color_dots=#161b22,#3a1a22,#7a2a3a,#c4475f,#ff6b83
+
+      - uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
           build_dir: dist
