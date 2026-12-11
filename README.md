@@ -116,8 +116,8 @@ Ask me about **Python, backend development, RESTful APIs, and data structures an
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Umarpython001/Umarpython001/output/github-snake-dark.svg">
-  <img alt="A snake eating Umar's GitHub contribution graph" src="https://raw.githubusercontent.com/Umarpython001/Umarpython001/output/github-snake.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Umarpython001/Umarpython001/output/github-snake-dark.svg?v=2">
+  <img alt="A snake eating Umar's GitHub contribution graph" src="https://raw.githubusercontent.com/Umarpython001/Umarpython001/output/github-snake.svg?v=2" width="100%">
 </picture>
 
 <picture>
